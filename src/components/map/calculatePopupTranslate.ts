@@ -1,4 +1,4 @@
-import { Coords } from '../../types';
+import type { Coords } from '../../types';
 
 const calculatePopupTranslate = (
   markerCoords: Coords | null,

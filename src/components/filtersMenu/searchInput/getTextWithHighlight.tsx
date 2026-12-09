@@ -8,7 +8,7 @@ const getTextWithHighlight = (text: string) =>
       if (index % 2 === 0) {
         return phrasePart;
       } else {
-        return <mark>{phrasePart}</mark>;
+        return <mark key={index}>{phrasePart}</mark>;
       }
     })
     .filter(Boolean);

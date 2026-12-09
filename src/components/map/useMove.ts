@@ -3,8 +3,8 @@ import {
   useCallback,
   useMemo,
   useContext,
-  MouseEvent,
-  TouchEvent,
+  type MouseEvent,
+  type TouchEvent,
 } from 'react';
 import throttle from 'lodash/throttle';
 
@@ -47,11 +47,12 @@ const useMove = ({ onMoveEnd }: UseMoveProps): UseMove => {
 
   const handleTouchStart = useCallback(
     (event: TouchEvent) => {
-      if (!touchIdentifier) {
-        setTouchIdentifier(event.changedTouches.item(0).identifier);
+      const touch = event.changedTouches.item(0);
+      if (touchIdentifier === null && touch) {
+        setTouchIdentifier(touch.identifier);
         startMoving({
-          x: event.changedTouches[0].clientX,
-          y: event.changedTouches[0].clientY,
+          x: touch.clientX,
+          y: touch.clientY,
         });
       }
     },
@@ -99,7 +100,7 @@ const useMove = ({ onMoveEnd }: UseMoveProps): UseMove => {
 
           for (let i = 0; i < changedTouchesCount; i++) {
             const changedTouch = event.changedTouches.item(i);
-            if (changedTouch.identifier === touchIdentifier) {
+            if (changedTouch && changedTouch.identifier === touchIdentifier) {
               moveMap({ x: changedTouch.clientX, y: changedTouch.clientY });
               break;
             }
@@ -129,7 +130,7 @@ const useMove = ({ onMoveEnd }: UseMoveProps): UseMove => {
 
         for (let i = 0; i < changedTouchesCount; i++) {
           const changedTouch = event.changedTouches.item(i);
-          if (changedTouch.identifier === touchIdentifier) {
+          if (changedTouch && changedTouch.identifier === touchIdentifier) {
             setTouchIdentifier(null);
             stopMoving({ x: changedTouch.clientX, y: changedTouch.clientY });
             break;

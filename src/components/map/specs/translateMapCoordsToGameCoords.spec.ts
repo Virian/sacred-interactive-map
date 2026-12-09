@@ -1,7 +1,7 @@
 import { describe, expect, it } from 'vitest';
 
 import translateMapCoordsToGameCoords from '../translateMapCoordsToGameCoords';
-import { Coords } from '../../../types';
+import type { Coords } from '../../../types';
 
 const cases: [Coords, Coords][] = [
   [

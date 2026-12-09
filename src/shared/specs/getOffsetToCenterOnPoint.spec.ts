@@ -1,6 +1,6 @@
 import { beforeAll, describe, expect, it, vi } from 'vitest';
 import getOffsetToCenterOnPoint from '../getOffsetToCenterOnPoint';
-import { Coords } from '../../types';
+import type { Coords } from '../../types';
 
 vi.mock('../../constants', () => ({
   MAP_WIDTH: 20000,

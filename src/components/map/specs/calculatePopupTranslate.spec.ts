@@ -1,6 +1,6 @@
 import { describe, expect, it } from 'vitest';
 
-import { Coords } from '../../../types';
+import type { Coords } from '../../../types';
 import calculatePopupTranslate from '../calculatePopupTranslate';
 
 const cases: [Coords | null, Coords, number, number, Coords][] = [

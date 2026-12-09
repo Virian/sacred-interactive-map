@@ -1,4 +1,4 @@
-import { Coords } from '../types';
+import type { Coords } from '../types';
 import { MAP_WIDTH, MAP_HEIGHT } from '../constants';
 
 const getOffsetToCenterOnPoint = (

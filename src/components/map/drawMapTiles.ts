@@ -1,11 +1,11 @@
-import { MutableRefObject } from 'react';
+import type { RefObject } from 'react';
 
 import { SHOULD_DRAW_TILE_EDGES } from '../../config';
-import { Coords, ZoomLevel } from '../../types';
+import type { Coords, ZoomLevel } from '../../types';
 import { TILE_SIZE } from '../../constants';
 import asyncForEach from '../../shared/asyncForEach';
 
-import { LoadedImages } from './types';
+import type { LoadedImages } from './types';
 import getTileCoordsForView from './getTileCoordsForView';
 import isTileAvailable from './isTileAvailable';
 import coordToString from './coordToString';
@@ -14,9 +14,9 @@ interface DrawMapTilesParams {
   context: CanvasRenderingContext2D;
   mapCoordOffset: Coords;
   zoomLevel: ZoomLevel;
-  loadedImagesRef: MutableRefObject<LoadedImages>;
-  mapCoordOffsetRef?: MutableRefObject<Coords>;
-  zoomLevelRef?: MutableRefObject<ZoomLevel>;
+  loadedImagesRef: RefObject<LoadedImages>;
+  mapCoordOffsetRef?: RefObject<Coords>;
+  zoomLevelRef?: RefObject<ZoomLevel>;
 }
 
 const drawMapTiles = async ({

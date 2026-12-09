@@ -1,4 +1,4 @@
-import { createContext, Dispatch } from 'react';
+import { createContext, type Dispatch } from 'react';
 
 import { initialMapState } from '../state/initialState';
 import type { MapState, MapStateAction } from '../state/types';
