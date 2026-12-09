@@ -1,5 +1,5 @@
 import { SHOULD_DRAW_COORDS, SHOULD_USE_GAME_COORDS } from '../../config';
-import { Coords, ZoomLevel } from '../../types';
+import type { Coords, ZoomLevel } from '../../types';
 
 import translateScreenToCoords from './translateScreenToCoords';
 import translateMapCoordsToGameCoords from './translateMapCoordsToGameCoords';

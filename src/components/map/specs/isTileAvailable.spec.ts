@@ -1,7 +1,7 @@
 import { describe, expect, it, vi } from 'vitest';
 
 import isTileAvailable from '../isTileAvailable';
-import { Coords } from '../../../types';
+import type { Coords } from '../../../types';
 
 vi.mock('../../../assets/availableTiles.json', () => ({
   default: {

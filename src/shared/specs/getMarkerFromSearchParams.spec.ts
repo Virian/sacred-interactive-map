@@ -1,6 +1,6 @@
 import { beforeEach, describe, expect, it, vi } from 'vitest';
 
-import { Marker } from '../../types';
+import type { Marker } from '../../types';
 import getMarkerFromSearchParams from '../getMarkerFromSearchParams';
 
 vi.mock('../../assets/markers.json', () => ({

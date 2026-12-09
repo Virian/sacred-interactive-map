@@ -1,6 +1,6 @@
-import { createContext, Dispatch, SetStateAction } from 'react';
+import { createContext, type Dispatch, type SetStateAction } from 'react';
 
-import { Marker } from '../types';
+import type { Marker } from '../types';
 
 interface ClickedMarkerContextProps {
   clickedMarker: Marker | null;

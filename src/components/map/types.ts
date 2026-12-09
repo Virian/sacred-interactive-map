@@ -1,4 +1,4 @@
-import { Coords, Marker, MarkerCategories } from '../../types';
+import type { Coords, Marker, MarkerCategories } from '../../types';
 
 export type LoadedImage = {
   img: HTMLImageElement;

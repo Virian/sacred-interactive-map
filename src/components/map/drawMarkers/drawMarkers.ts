@@ -1,4 +1,4 @@
-import { MutableRefObject } from 'react';
+import type { RefObject } from 'react';
 
 import asyncForEach from '../../../shared/asyncForEach';
 import type {
@@ -31,7 +31,7 @@ interface DrawMarkersParams {
   context: CanvasRenderingContext2D;
   mapCoordOffset: Coords;
   zoomLevel: ZoomLevel;
-  LoadedMarkersRef: MutableRefObject<LoadedMarkers>;
+  LoadedMarkersRef: RefObject<LoadedMarkers>;
   filters: Record<string, boolean>;
   customMarker?: CustomMarker | null;
 }

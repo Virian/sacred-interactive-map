@@ -34,8 +34,8 @@ const SearchInput = ({ className }: SearchInputProps) => {
   const { setFilters } = useContext(FiltersContext);
   const { setClickedMarker } = useContext(ClickedMarkerContext);
 
-  const inputRef = useRef<HTMLDivElement>(null);
   const dropdownRef = useRef<HTMLDivElement>(null);
+  const [inputElement, setInputElement] = useState<HTMLDivElement | null>(null);
   const [searchValue, setSearchValue] = useState('');
   const [searchResults, setSearchResults] = useState<Array<Marker>>([]);
   const [isDropdownOpen, setIsDropdownOpen] = useState(false);
@@ -48,7 +48,7 @@ const SearchInput = ({ className }: SearchInputProps) => {
 
       if (
         !dropdownRef.current?.contains(event.target) &&
-        !inputRef.current?.contains(event.target)
+        !inputElement?.contains(event.target)
       ) {
         setIsDropdownOpen(false);
       }
@@ -59,7 +59,7 @@ const SearchInput = ({ className }: SearchInputProps) => {
     return () => {
       document.removeEventListener('click', outsideClickListener);
     };
-  }, []);
+  }, [inputElement]);
 
   const handleSearchChange = useCallback((phrase: string) => {
     const results = search(phrase);
@@ -112,7 +112,7 @@ const SearchInput = ({ className }: SearchInputProps) => {
   return (
     <>
       <OutlinedInput
-        ref={inputRef}
+        ref={setInputElement}
         className={`Search__Input ${className}`}
         value={searchValue}
         onChange={handleInputChange}
@@ -138,7 +138,7 @@ const SearchInput = ({ className }: SearchInputProps) => {
         ref={dropdownRef}
         className="SearchDropdown__Container"
         open={isDropdownOpen}
-        anchorEl={inputRef.current}
+        anchorEl={inputElement}
         disablePortal
         placement="bottom-start"
       >

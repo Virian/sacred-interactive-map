@@ -1,7 +1,7 @@
-import { useState, useMemo, MouseEvent } from 'react';
+import { useState, useMemo, type MouseEvent } from 'react';
 import throttle from 'lodash/throttle';
 
-import { Coords } from '../../types';
+import type { Coords } from '../../types';
 
 import { MOUSE_MOVE_THROTTLE_TIMEOUT } from './constants';
 

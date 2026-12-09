@@ -1,4 +1,4 @@
-import { useState, useCallback, SyntheticEvent } from 'react';
+import { useState, useCallback, type SyntheticEvent } from 'react';
 
 const useCopyLinkToClipboard = () => {
   const [isClipboardInfoOpen, setIsClipboardInfoOpen] = useState(false);
@@ -11,6 +11,7 @@ const useCopyLinkToClipboard = () => {
       await navigator.clipboard.writeText(window.location.href);
       setClipboardInfoSeverity('success');
       setIsClipboardInfoOpen(true);
+      // eslint-disable-next-line @typescript-eslint/no-unused-vars
     } catch (error) {
       setClipboardInfoSeverity('error');
       setIsClipboardInfoOpen(true);
@@ -18,7 +19,7 @@ const useCopyLinkToClipboard = () => {
   }, []);
 
   const handleClipboardInfoClose = useCallback(
-    (_event?: SyntheticEvent | Event, reason?: string) => {
+    (_event?: SyntheticEvent | Event | null, reason?: string) => {
       if (reason === 'clickaway') {
         return;
       }
